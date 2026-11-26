@@ -1,0 +1,186 @@
+#creating classes
+#instances
+#inheritance
+from main import greet
+
+
+#creating and instantiating classes
+class Employee:
+    def __init__(self,first,last,pay):
+        self.first = first
+        self.last = last
+        self.pay = pay
+        self.email = first + "." + last + "@company.com"
+    def fullname(self):
+        return  f'{self.first} {self.last}'
+
+emp_1 = Employee("Ben", "Junior", 3000)
+emp_2 =  Employee("Tech", "Johnson", 900000)
+print(emp_1.email)
+
+print(emp_1.fullname())
+
+
+class Student:
+    def __init__(self, name,student_id, password):
+        self.name = name #object or instance
+        self.student_id = student_id
+        self.password = password
+
+    def greet(name):
+        print (f"hello nice to meet you {name}")
+Student.greet("Ben")
+
+
+
+
+#print(emp_1)
+#print(emp_2)
+
+#emp_1.first = "Ben"
+#emp_1.last  = "Junior"
+#emp_1.email = "essibo22@gmail.com"
+#emp_pay = 30033
+
+#emp_2.first = "Ben"
+#emp_2.last  = "Junior"
+#emp_2.email = "essibo22@gmail.com"
+#emp_pay_2 = 300000
+
+#print(emp_1.first)
+#print(emp_pay_2)
+
+#Instance and Instance Variables
+from oop import emp_1
+
+
+class Employee3:
+    def __init__(self,first,last,pay ):
+        self.first = first
+        self.last = last
+        self.pay = pay
+        self.email = first + "." + last + "@company.com"
+
+    def fullname(self):
+        return f"{self.first}{self.last}"
+
+
+emp_1 = Employee3("Corey" , "Schaffer",1234)
+
+print(emp_1.fullname())
+print(Employee3.fullname(emp_1))#using the class and method and then passing in self
+
+#emp_1 = Employee() #instance/object
+#emp_2 = Employee()
+#print(emp_1,emp_2)
+
+#emp_1.first = "Corey Schafer"#instance variables
+
+#print(emp_1.first)
+
+#__init method (initialised in python )
+
+
+#class variables 
+#class variables contain data that can be accessed by all instances in a class
+from oop import emp_1
+
+
+class Employee:
+    num_of_emps = 0
+    raise_amount = 1.04 #class variable
+    def __init__(self,first,last,pay):
+        self.first = first
+        self.last = last
+        self.pay = pay
+        self.email = first + "." + last + "@company.com"
+        Employee.num_of_emps += 1
+
+    def apply_raise(self):
+        self.pay = int(self.pay * 2)
+
+emp_2 = Employee("Lawerence", "Jude", 5000)
+emp_3 = Employee("John", "Jade", 7000)
+print(emp_2.raise_amount)
+print(Employee.raise_amount)
+print(emp_2.pay)
+emp_2.apply_raise()
+print(emp_2.pay)
+
+print(emp_2.__dict__)
+
+print(Employee.num_of_emps)
+
+#static,class and regular methods in oop
+
+
+#difference between regular methods,class methods and static methods
+#regular methods automatically take the instance as its first argument
+#class methods: the class is rather taken as the first argument
+from class_variable_oop import emp_1
+from main import my_set
+
+
+class Employee:
+    raise_amount = 1.04
+    nums_of_emps = 0
+    def __init__(self,first,last,pay):
+        self.first = first
+        self.last = last
+        self.pay = pay
+        self.email = first + "." + last + "@company.com"
+        Employee.nums_of_emps += 1
+    def fullname(self):
+        return  f'{self.first} {self.last}'
+
+    @classmethod #decorator:used to give extra behaviour to a method,class, or object before or after it's run it leaves the original code untouched
+    def set_raise_amt(cls,amount):#deocrator above allows my new method to take class as it's first argument
+        cls.raise_amount = amount# the raise amount which is the class variable has now beeen assigned a parameter amount which was passed as an argument in the function , therefore I can change the value of the class variable without scrolling upwards to alter it eg Emmployee.set_raise_amt(1.5)cls which is the clas calls itself first then the new argument is assigned to raise amt
+
+    def apply_raise(self):
+        self.pay = int(self.pay * 1.04)
+
+
+#using class methods as alternative constructors like how __init__ works
+    @classmethod #line 25-29 is a constructor for creating new emp obj,instead of creatinig it manually the method is called and then arguments are passed in it
+    def from_string(cls,emp_str):
+        first, last , pay = emp_str.split("-")
+        cls(first,last,pay)#creates new employee obj
+        return cls(first,last,pay)
+
+
+
+#Static methods: they don't pass anything automatically no self or cls but behave like regular function and has a logically connecting to the class, doesn't depened on any class or instance variable
+    @staticmethod
+    def is_workday(day):#just pass in arguments you need for it's functionality
+         if day.weekday() == 5 or  day.weekday() == 6:#in python date time module sunday is assigned 6 and monday 0 the rest fill the order
+            return False
+         return True
+
+
+
+#emp_4 = Employee("Juniper", "Rose", 7000)
+
+emp_str_1 = "John-Doe-70000"
+emp_str_2 = "Steve-smith-30000"
+emp_str_3 = "Jonathan-smith-30000"
+
+import datetime
+my_date = datetime.date(2016,7,10)
+print(Employee.is_workday(my_date))
+
+new_emp = Employee.from_string(emp_str_1)
+print(new_emp.email)
+#first,last,pay = emp_str_1.split('-')## split('-') cuts the string at every hyphen into a list, which is then unpacked into first, last, pay
+#new_emp_1 = Employee(first, last ,pay)# variables above on line 32 were loaded with unpacked strings
+#print(new_emp_1.email)
+
+Employee.set_raise_amt(1.7)
+
+print(Employee.raise_amount)
+
+
+
+
+
+

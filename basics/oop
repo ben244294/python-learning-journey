@@ -179,6 +179,162 @@ Employee.set_raise_amt(1.7)
 
 print(Employee.raise_amount)
 
+##static,regular and class methods
+
+
+#difference between regular methods,class methods and static methods
+#regular methods automatically take the instance as its first argument
+#class methods: the class is rather taken as the first argument
+from class_variable_oop import emp_1
+from main import my_set
+
+
+class Employee:
+    raise_amount = 1.04
+    nums_of_emps = 0
+    def __init__(self,first,last,pay):
+        self.first = first
+        self.last = last
+        self.pay = pay
+        self.email = first + "." + last + "@company.com"
+        Employee.nums_of_emps += 1
+    def fullname(self):
+        return  f'{self.first} {self.last}'
+
+    @classmethod #decorator:used to give extra behaviour to a method,class, or object before or after it's run it leaves the original code untouched
+    def set_raise_amt(cls,amount):#deocrator above allows my new method to take class as it's first argument
+        cls.raise_amount = amount# the raise amount which is the class variable has now beeen assigned a parameter amount which was passed as an argument in the function , therefore I can change the value of the class variable without scrolling upwards to alter it eg Emmployee.set_raise_amt(1.5)cls which is the clas calls itself first then the new argument is assigned to raise amt
+
+    def apply_raise(self):
+        self.pay = int(self.pay * 1.04)
+
+
+#using class methods as alternative constructors like how __init__ works
+    @classmethod #line 25-29 is a constructor for creating new emp obj,instead of creating it manually the method is called and then arguments are passed in it
+    def from_string(cls,emp_str):
+        first, last , pay = emp_str.split("-")
+        cls(first,last,pay)#creates new employee obj
+        return cls(first,last,pay)
+
+
+
+#Static methods: they don't pass anything automatically no self or cls but behave like regular function and has a logically connecting to the class, doesn't depened on any class or instance variable
+    @staticmethod
+    def is_workday(day):#just pass in arguments you need for it's functionality
+         if day.weekday() == 5 or  day.weekday() == 6:#in python date time module sunday is assigned 6 and monday 0 the rest fill the order
+            return False
+         return True
+
+
+
+#emp_4 = Employee("Juniper", "Rose", 7000)
+
+emp_str_1 = "John-Doe-70000"
+emp_str_2 = "Steve-smith-30000"
+emp_str_3 = "Jonathan-smith-30000"
+
+import datetime
+my_date = datetime.date(2016,7,10)
+print(Employee.is_workday(my_date))
+
+new_emp = Employee.from_string(emp_str_1)
+print(new_emp.email)
+#first,last,pay = emp_str_1.split('-')## split('-') cuts the string at every hyphen into a list, which is then unpacked into first, last, pay
+#new_emp_1 = Employee(first, last ,pay)# variables above on line 32 were loaded with unpacked strings
+#print(new_emp_1.email)
+
+Employee.set_raise_amt(1.7)
+
+print(Employee.raise_amount)
+
+
+#inheritance 
+from logging import raiseExceptions
+
+
+class Employee:
+    raise_amt = 1.04
+    def __init__(self,first,last,pay):
+        self.first = first
+        self.last = last
+        self.pay = pay
+        self.email = first + "." + last + "@company.com"
+    def fullname(self):
+        return  f'{self.first} {self.last}'
+    def apply_raise(self):
+        self.pay = int(self.pay * self.raise_amt)
+
+#creating inheritance for different type of employees
+#sub-classes
+class Developer(Employee): #developer class gains all attributes and methods of employee class
+    raise_amt = 5.0 #modifying class variable in new sub class, nb: changes happen only to sub-class and doesn't affect parent class in any way
+    def __init__(self,first,last,pay,prog_lang): # # overrides parent's __init__ ,adding additional info not located in parent class
+          super().__init__( first, last, pay)## run the parent's version too
+# super() is only needed when a child overrides a parent method (e.g. __init__) but still wants the parent's version to run; adding new methods needs no super()
+          self.prog_lang = prog_lang # then add the extra attribute
+dev_1 = Developer("Jasper","Alzman", 5000, "Python")
+dev_2 = Developer("Kevin", "McCall", 9000, "Java")
+print(dev_1.prog_lang)
+
+class Manager(Employee):
+
+    def __init__(self,first,last,pay,employees=None):
+        super().__init__(first,last,pay)
+
+        if employees is None:
+            self.employees = []
+        else :
+            self.employees = employees
+    def add_emp(self,emp):
+        if emp not in self.employees:
+            self.employees.append(emp)#basically is it checks and employee isn't in system add the employee to it
+
+    def remove_emp(self, emp):#self inidcates it has a relationship with an object there can be accessed with obj.method
+        if emp  in self.employees:
+            self.employees.remove(emp)
+    def print_emps(self):
+        for emp in self.employees:
+            print("-->", emp.fullname()) #look up what the first part does
+
+mng_1 = Manager("Kim", "Jon", 800000, [dev_2])#placed in square brackets because employee argument was made into a list
+print(mng_1.email)
+
+mng_1.print_emps() #print employees
+mng_1.add_emp(dev_1) #why didn't we add square brackets here?
+mng_1.print_emps()
+print(dev_2.email)
+dev_1.apply_raise()
+print(dev_1.pay)
+dev_2.apply_raise()
+print(dev_2.pay)
+
+#print(help(Developer)) #gives me useful info on whatever is passed as an arguement, in this case it shows me how Developer inherits attributes and methods from Employee class
+#python built in sub-classes
+#isinstance and issubclass functions
+print(isinstance(mng_1,Manager))
+print(isinstance(mng_1,Employee))
+print(issubclass(Manager,Employee))
+
+#class inheriting from sub-class:this sub class becomes parent to software-eng class
+class Software_Eng(Developer):
+    def __init__(self, first, last, pay, prog_lang,skill):
+        super().__init__(first,last,pay,prog_lang)
+        self.skill = skill
+
+soft_eng_1 = Software_Eng("Kofi","Abedi",500,"Python,Java","AI/Ml Eng")
+print(soft_eng_1.pay)
+
+# Decorators tell Python what to pass as the first argument: @classmethod passes the class (cls), @staticmethod passes nothing, and a plain method passes the object (self)
+
+
+
+
+
+
+
+
+
+
 
 
 
